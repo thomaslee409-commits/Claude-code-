@@ -64,8 +64,10 @@ The student already has foundations in SLAM, control and simulation: ROS 2, Gaze
    - Validate both files with `python3 -m json.tool`.
 8. **Commit and push** to the session's development branch. End by updating the issue index in `README.md`.
 
-## 3. Environment notes (learned in Issue 01)
+## 3. Environment notes (learned in Issues 01–02)
 
-- The cloud environment's network is **limited**. Primary-source hosts were added to the allowlist in Issue 01 (arXiv, GitHub, Hugging Face, CMU, ETH, PX4, Dronecode, pi.website, Open Robotics Discourse, AMD newsroom, NeurIPS, The Robot Report, NVIDIA newsroom, DeepMind). Other hosts return a proxy 403.
-- The `web-fetch` subagent resolves DNS directly, so it could only reach GitHub. `curl` through the proxy works for allowlisted hosts, but the permission check refused it partway through Issue 01. `WebSearch` with `allowed_domains` is the reliable verification path.
-- Python with NumPy, SciPy and Matplotlib is provided by the environment's setup script.
+- The cloud environment's network is **limited**, with an allowlist of 38 primary-source hosts. Issue 01 added arXiv, GitHub, Hugging Face, CMU, ETH, PX4, Dronecode, pi.website, Open Robotics Discourse, the AMD and NVIDIA newsrooms, NeurIPS, The Robot Report and DeepMind. Issue 02 added UZH, Skydio, Lever (ANYbotics), Workable (Hugging Face jobs), DoorDash, Wing, ICRA, RSS, Nature and Axon investor relations, among others. Any other host returns a proxy 403 (curl reports code 000).
+- **URL checks.** `curl -s -o /dev/null -w "%{http_code}"` through the proxy works for allowlisted hosts. GitHub returns 403 to curl, so verify GitHub URLs with the `web-fetch` subagent. That subagent resolves DNS directly and reaches only GitHub.
+- **Reading pages.** The permission check has refused curl download-and-parse of some hosts (arXiv, ETH). Use `WebSearch` with `allowed_domains` for those, and never try to get around a refusal.
+- **Job postings.** Posting IDs taken from the search index often return 404. Always confirm a posting on the live board (`jobs.lever.co/<company>`, `apply.workable.com/<company>`, the company careers page) before citing it.
+- Python with NumPy, SciPy and Matplotlib is provided by the environment's setup script. The script is conditional on `requirements.txt` existing.

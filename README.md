@@ -16,6 +16,7 @@ A database of robotics universities, labs, open-source hubs and companies that i
 | # | Date | Dossiers | Radar highlights |
 |---|---|---|---|
 | [01](reports/2026-12-08_issue_01.md) | 2026-12-08 | CMU Robotics Institute · PX4/Dronecode · Physical Intelligence | AMD acquires Robotec.ai · Gazebo next-gen renderer and browser (WebAssembly) builds · IEEE Humanoids 2026 · Ma'anshan embodied-AI challenge · RoVLA · ETH SSRF closes Dec 16 |
+| [02](reports/2026-12-08_issue_02.md) | 2026-12-08 | ETH Zurich + UZH RPG · Hugging Face LeRobot · Skydio | Wing × DoorDash 2027 expansion · FAR (simple world action model) · StereoViT · Skydio and ANYbotics internships open |
 
 ## Verification policy
 
