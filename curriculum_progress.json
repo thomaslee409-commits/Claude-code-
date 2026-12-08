@@ -1,0 +1,65 @@
+{
+  "learner": "Jensen",
+  "last_updated": "2026-12-08",
+  "phase": "diagnostic",
+  "current_pillar": {
+    "number": 1,
+    "name": "Applied Linear Algebra for Robotics"
+  },
+  "diagnostic": {
+    "status": "awaiting_answer",
+    "given_on": "2026-12-08",
+    "questions": [
+      {
+        "id": "D1",
+        "topic": "Linear algebra: matrices as transformations, determinant, invertibility",
+        "prompt": "A = [[2, 0], [0, 0.5]], B = [[1, 2], [2, 4]]. (a) What does A do to the unit circle? What is det(A) and what does it mean geometrically? (b) What does B do to the unit circle? Can you undo B (recover the input from the output)? Why or why not?",
+        "answer": null,
+        "confidence_1_to_5": null,
+        "assessment": null
+      },
+      {
+        "id": "D2",
+        "topic": "Linear algebra: eigenvectors and repeated application",
+        "prompt": "M = [[2, 1], [1, 2]]. (a) Find a direction v such that M v points the same way as v. How much is it stretched? (There are two.) (b) If x_{k+1} = M x_k from almost any start, what happens to x over time, and what direction does it end up pointing?",
+        "answer": null,
+        "confidence_1_to_5": null,
+        "assessment": null
+      },
+      {
+        "id": "D3",
+        "topic": "Calculus: chain rule, derivative as a linear map",
+        "prompt": "One-link arm of length L, tip at x = L cos(theta), y = L sin(theta). (a) If the joint turns at rate theta_dot, find (x_dot, y_dot). (b) Write it as (x_dot, y_dot) = J * theta_dot: what is J? (c) At theta = 90 deg, which way does the tip move, and why is tip velocity always perpendicular to the arm?",
+        "answer": null,
+        "confidence_1_to_5": null,
+        "assessment": null
+      }
+    ],
+    "calibrated_starting_depth": null
+  },
+  "completed_micro_lessons": [],
+  "pending_micro_check": null,
+  "weak_spots": [],
+  "strengths": [],
+  "next_recommended_topic": {
+    "pillar": 1,
+    "lesson": "01",
+    "topic": "To be chosen from the diagnostic results (candidate: matrices as maps, rank & singularities of a 2-link arm)"
+  },
+  "pillars": [
+    { "number": 1, "name": "Applied Linear Algebra for Robotics", "tier": 1, "status": "next" },
+    { "number": 2, "name": "Multivariable Calculus & ODEs", "tier": 1, "status": "not_started" },
+    { "number": 3, "name": "Probability, Statistics & Bayesian State Estimation", "tier": 1, "status": "not_started" },
+    { "number": 4, "name": "3D Rigid-Body Geometry & Lie Groups", "tier": 2, "status": "not_started" },
+    { "number": 5, "name": "Analytical Mechanics & Control Math", "tier": 2, "status": "not_started" },
+    { "number": 6, "name": "Numerical & Convex Optimization", "tier": 2, "status": "not_started" },
+    { "number": 7, "name": "Graph Theory & Computational Geometry", "tier": 3, "status": "not_started" },
+    { "number": 8, "name": "Stochastic Processes, RL & Generative Policy Math", "tier": 3, "status": "not_started" }
+  ],
+  "session_log": [
+    {
+      "date": "2026-12-08",
+      "summary": "Set up the tutor repo (CLAUDE.md, progress file, lessons/). Gave the 3-question diagnostic; waiting for Jensen's answers."
+    }
+  ]
+}
