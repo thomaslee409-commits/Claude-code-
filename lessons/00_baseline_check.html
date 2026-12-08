@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robotics Math Baseline Check</title>
+<meta name="claude:search" content="A three-question baseline check for robotics math: matrices as transformations of space, gradients of a cost function, and 3D vectors with torque. Each question has a figure drawn on graph paper, an answer box for each part and a 1 to 5 confidence rating; answers save as you type. Like a worksheet, placement test or diagnostic quiz before a course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE everyday study: calm, exact, encouraging
+   IDEA an engineering problem sheet: each question's scene drawn on graph paper, answers written beside it
+   PICTURE per question: the input circle, a drone over its pad by a wall, a wrench on a bolt
+   COLOUR white sheet, near-black ink, robot-arm orange for marks and the header band, blueprint blue for vectors
+   TYPE Archivo 800 titles + Inter text
+   LAYOUT laptop: orange title band with progress at right, then cards with figure left and question right; phone: title, figure, question, answers */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1319);--ink:light-dark(#12161c,#e7ebf1);--mute:light-dark(#596170,#9aa3b2);--line:light-dark(#d5dae2,#2b323d);--grid:light-dark(#e6ecf4,#1c232d);--paper:light-dark(#fbfcfe,#141a22);--acc:light-dark(#ff6a2b,#ff7a45);--band:light-dark(#ff6a2b,#a8360b);--bandink:light-dark(#12161c,#fff4ee);--blu:light-dark(#1d4ed8,#86a8ff);--steel:light-dark(#c3ccd8,#4a5565)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(24px,3vw,30px);margin:4px 0 12px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:var(--bandink)}
+.head{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-end}
+.lede{max-width:60ch;margin:14px 0 0;font-size:17px}
+.tools{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.prog{display:flex;align-items:center;gap:12px;font-weight:600}
+.segs{display:flex;gap:6px}
+.segs i{width:40px;height:10px;border-radius:5px;background:color-mix(in srgb,var(--bandink) 22%,transparent)}
+.segs i.on{background:var(--bandink)}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--bandink);background:transparent;color:var(--bandink);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+.btn:hover{background:color-mix(in srgb,var(--bandink) 10%,transparent)}
+.btn:focus-visible,.dots button:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.q+.q{border-top:1px solid var(--line)}
+.card{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+figure{margin:0}
+.fig{position:sticky;top:16px}
+.fig svg{display:block;width:100%;height:auto;max-width:520px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:520px}
+.num{font-size:14px;font-weight:600;color:var(--blu);margin:0}
+.eq{font-size:18px;overflow-x:auto;overflow-y:hidden;margin:4px 0 8px}
+.parts{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:20px}
+label{display:block;margin-bottom:8px}
+textarea{display:block;width:100%;min-height:76px;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-bottom:2px solid var(--mute);border-radius:6px;padding:10px 12px;resize:vertical}
+textarea:focus{outline:3px solid color-mix(in srgb,var(--blu) 35%,transparent);border-color:var(--blu)}
+textarea::placeholder{color:var(--mute)}
+.conf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.conf>span{font-weight:600}
+.dots{display:flex;gap:8px}
+.dots button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+.dots button:hover{border-color:var(--acc)}
+.dots button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#12161c}
+.conf small{font-size:14px;color:var(--mute)}
+.status{font-size:14px;color:var(--mute);min-height:1.5em;margin:12px 0 0}
+.foot{background:var(--paper);border-top:1px solid var(--line)}
+.foot>*{max-width:1240px;margin-inline:auto}
+.foot .mute{color:var(--mute);font-size:15px}
+#copyout{margin-top:12px;min-height:160px}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg text.b{font-weight:600}
+.ax{stroke:var(--mute);stroke-width:1.5;fill:none}
+.gl{stroke:var(--grid);stroke-width:1;fill:none}
+.so{stroke:var(--acc);stroke-width:3;fill:none}
+.sb{stroke:var(--blu);stroke-width:3;fill:none}
+.sk{stroke:var(--ink);stroke-width:2;fill:none}
+.dash{stroke-dasharray:6 5}
+.fo{fill:var(--acc)}
+.fb{fill:var(--blu)}
+.fm{fill:var(--mute)}
+.fk{fill:var(--ink)}
+.fp{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.fs{fill:var(--steel);stroke:var(--ink);stroke-width:1.5}
+.hb{fill:color-mix(in srgb,var(--mute) 18%,var(--paper))}
+.hl{stroke:var(--mute);stroke-width:2}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}.fig{position:static}}
+@media(max-width:600px){.head{align-items:flex-start}.segs i{width:32px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="gl" d="M20 0H0V20"/></pattern>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="hb"/><line x1="0" y1="0" x2="0" y2="8" class="hl"/></pattern>
+    <marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fm"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" class="fo"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" class="fb"/></marker>
+    <marker id="ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="fk"/></marker>
+  </defs>
+</svg>
+
+<header class="band top">
+  <div class="head">
+    <div>
+      <h1>Robotics math baseline check</h1>
+      <p class="lede">Three questions before Lesson 01, so the lessons start at the right depth. Answer in your own words without looking anything up. “Not sure” is useful too, and nothing here is graded.</p>
+    </div>
+    <div class="tools">
+      <div class="prog" aria-live="polite"><div class="segs"><i data-q="D1"></i><i data-q="D2"></i><i data-q="D3"></i></div><span id="progtxt">0 of 3 answered</span></div>
+      <button id="copy" class="btn" type="button">Copy answers</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="q band" id="q-D1">
+    <div class="card">
+      <figure class="fig">
+        <svg viewBox="0 0 320 240" role="img" aria-label="The unit circle of input vectors drawn on graph paper, with basis vectors e1 and e2">
+          <rect width="320" height="240" fill="url(#gp)"/>
+          <line class="ax" x1="20" y1="120" x2="304" y2="120" marker-end="url(#ak)"/>
+          <line class="ax" x1="160" y1="228" x2="160" y2="14" marker-end="url(#ak)"/>
+          <circle cx="160" cy="120" r="60" class="so dash"/>
+          <g id="dots1"></g>
+          <line class="sb" x1="160" y1="120" x2="214" y2="120" marker-end="url(#ab)"/>
+          <line class="sb" x1="160" y1="120" x2="160" y2="66" marker-end="url(#ab)"/>
+          <text x="190" y="112" class="b">e₁</text>
+          <text x="168" y="84" class="b">e₂</text>
+          <text x="222" y="138">1</text>
+          <text x="146" y="56">1</text>
+          <text x="300" y="138" text-anchor="end">x</text>
+          <text x="170" y="22">y</text>
+          <text x="16" y="28">input: unit circle</text>
+        </svg>
+        <figcaption>Input plane. Every vector of length 1 ends on the dashed circle.</figcaption>
+      </figure>
+      <div class="body">
+        <p class="num">Question 1 of 3: linear transformations</p>
+        <h2>What does a matrix do to space?</h2>
+        <p>Think of a 2×2 matrix as a machine that turns small joint motions into small hand motions.</p>
+        <p class="eq"><span class="tx dm" data-k="q1m">A = [[2, 0], [0, 0.5]],  B = [[1, 2], [2, 4]]</span></p>
+        <ol class="parts">
+          <li><label for="D1a"><b>(a)</b> Feed every vector on the unit circle through A. What shape comes out? What is <span class="tx" data-k="detA">det(A)</span>, and what does that number mean geometrically?</label><textarea id="D1a" data-q="D1" data-p="a" placeholder="Your answer, or your best guess"></textarea></li>
+          <li><label for="D1b"><b>(b)</b> Do the same with B. What shape comes out? If you only see B’s output, can you always work out the input? Why or why not?</label><textarea id="D1b" data-q="D1" data-p="b" placeholder="Your answer, or your best guess"></textarea></li>
+        </ol>
+        <div class="conf" data-q="D1"><span>How sure are you?</span><div class="dots" role="group" aria-label="Confidence for question 1"></div><small>1 is a guess, 5 is certain</small></div>
+        <p class="status" id="st-D1" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="q band" id="q-D2">
+    <div class="card">
+      <figure class="fig">
+        <svg viewBox="0 0 320 240" role="img" aria-label="Top view of a drone at (1, 1) above a landing pad at the origin, with a wall running parallel to the x axis">
+          <rect width="320" height="240" fill="url(#gp)"/>
+          <rect x="0" y="28" width="320" height="24" fill="url(#hatch)"/>
+          <line class="sk" x1="0" y1="52" x2="320" y2="52"/>
+          <text x="304" y="72" text-anchor="end">wall</text>
+          <line class="ax" x1="20" y1="180" x2="306" y2="180" marker-end="url(#ak)"/>
+          <line class="ax" x1="80" y1="228" x2="80" y2="64" marker-end="url(#ak)"/>
+          <text x="302" y="198" text-anchor="end">x</text>
+          <text x="90" y="74">y</text>
+          <line class="ax dash" x1="160" y1="112" x2="160" y2="180"/>
+          <line class="ax dash" x1="80" y1="100" x2="146" y2="100"/>
+          <text x="160" y="198" text-anchor="middle">1</text>
+          <text x="70" y="104" text-anchor="end">1</text>
+          <circle cx="80" cy="180" r="18" class="fp"/>
+          <text x="80" y="185" text-anchor="middle" class="b">H</text>
+          <text x="104" y="218">pad (0, 0)</text>
+          <g>
+            <line class="sk" x1="148" y1="88" x2="172" y2="112" style="stroke-width:4"/>
+            <line class="sk" x1="172" y1="88" x2="148" y2="112" style="stroke-width:4"/>
+            <circle cx="146" cy="86" r="9" class="fs"/><circle cx="174" cy="86" r="9" class="fs"/>
+            <circle cx="146" cy="114" r="9" class="fs"/><circle cx="174" cy="114" r="9" class="fs"/>
+            <rect x="154" y="94" width="12" height="12" rx="3" class="fo"/>
+          </g>
+          <text x="190" y="128">drone (1, 1)</text>
+        </svg>
+        <figcaption>Top view. Each grid square is 0.25 m. Straying toward the wall (in y) is riskier, so it costs more.</figcaption>
+      </figure>
+      <div class="body">
+        <p class="num">Question 2 of 3: derivatives and gradients</p>
+        <h2>Which way is downhill?</h2>
+        <p>A drone near its landing pad scores its position error with this cost:</p>
+        <p class="eq"><span class="tx dm" data-k="f">f(x, y) = x² + 3y²</span></p>
+        <p>Error in y costs 3× more because of the wall. The drone is at (1, 1).</p>
+        <ol class="parts">
+          <li><label for="D2a"><b>(a)</b> Compute <span class="tx" data-k="grad">∇f</span> at (1, 1).</label><textarea id="D2a" data-q="D2" data-p="a" placeholder="Your answer, or your best guess"></textarea></li>
+          <li><label for="D2b"><b>(b)</b> Which direction should the drone step to reduce f fastest? Does that direction point straight at the pad at (0, 0)? If not, why not?</label><textarea id="D2b" data-q="D2" data-p="b" placeholder="Your answer, or your best guess"></textarea></li>
+          <li><label for="D2c"><b>(c)</b> Find a direction where a tiny step leaves f unchanged. How is that direction related to <span class="tx" data-k="grad">∇f</span>?</label><textarea id="D2c" data-q="D2" data-p="c" placeholder="Your answer, or your best guess"></textarea></li>
+        </ol>
+        <div class="conf" data-q="D2"><span>How sure are you?</span><div class="dots" role="group" aria-label="Confidence for question 2"></div><small>1 is a guess, 5 is certain</small></div>
+        <p class="status" id="st-D2" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="q band" id="q-D3">
+    <div class="card">
+      <figure class="fig">
+        <svg viewBox="0 0 320 240" role="img" aria-label="Top view of a wrench on a bolt at the origin, lever arm r along x, with force (a) along y and force (b) at an angle">
+          <rect width="320" height="240" fill="url(#gp)"/>
+          <rect x="60" y="131" width="190" height="18" rx="9" class="fs"/>
+          <circle cx="60" cy="140" r="24" class="fs"/>
+          <path d="M71 140L65.5 149.5H54.5L49 140L54.5 130.5H65.5Z" class="fp"/>
+          <circle cx="240" cy="140" r="5" class="fk"/>
+          <text x="60" y="106" text-anchor="middle">bolt</text>
+          <line class="sk" x1="60" y1="180" x2="236" y2="180" marker-end="url(#ai)"/>
+          <line class="ax dash" x1="60" y1="166" x2="60" y2="186"/>
+          <line class="ax dash" x1="240" y1="150" x2="240" y2="186"/>
+          <text x="150" y="200" text-anchor="middle">r = 0.3 m</text>
+          <line class="so" x1="240" y1="140" x2="240" y2="86" marker-end="url(#ao)"/>
+          <text x="230" y="82" text-anchor="end">(a) 10 N along y</text>
+          <line class="sb dash" x1="240" y1="140" x2="272" y2="98" marker-end="url(#ab)"/>
+          <text x="280" y="96">(b)</text>
+          <line class="ax" x1="24" y1="222" x2="54" y2="222" marker-end="url(#ak)"/>
+          <line class="ax" x1="24" y1="222" x2="24" y2="192" marker-end="url(#ak)"/>
+          <circle cx="24" cy="222" r="5" class="fp" style="stroke-width:1.5"/><circle cx="24" cy="222" r="1.6" class="fk"/>
+          <text x="60" y="226">x</text>
+          <text x="32" y="196">y</text>
+          <text x="10" y="238">z</text>
+        </svg>
+        <figcaption>Top view of the wrench. z points out of the screen, toward you.</figcaption>
+      </figure>
+      <div class="body">
+        <p class="num">Question 3 of 3: vectors in 2D and 3D</p>
+        <h2>A robot turns a wrench</h2>
+        <p>A gripper holds a wrench. The lever arm from the bolt to the grip is:</p>
+        <p class="eq"><span class="tx dm" data-k="r">r = (0.3, 0, 0) m</span></p>
+        <ol class="parts">
+          <li><label for="D3a"><b>(a)</b> The gripper pushes with <span class="tx" data-k="Fa">F = (0, 10, 0) N</span>. Compute the torque <span class="tx" data-k="tau">τ = r × F</span>. About which axis does the bolt turn, and which way?</label><textarea id="D3a" data-q="D3" data-p="a" placeholder="Your answer, or your best guess"></textarea></li>
+          <li><label for="D3b"><b>(b)</b> Now it pushes with <span class="tx" data-k="Fb">F = (6, 8, 0) N</span>. Compute both <span class="tx" data-k="dot">r · F</span> and <span class="tx" data-k="cross">r × F</span>. What does each one tell you physically?</label><textarea id="D3b" data-q="D3" data-p="b" placeholder="Your answer, or your best guess"></textarea></li>
+          <li><label for="D3c"><b>(c)</b> For which force directions is the torque exactly zero?</label><textarea id="D3c" data-q="D3" data-p="c" placeholder="Your answer, or your best guess"></textarea></li>
+        </ol>
+        <div class="conf" data-q="D3"><span>How sure are you?</span><div class="dots" role="group" aria-label="Confidence for question 3"></div><small>1 is a guess, 5 is certain</small></div>
+        <p class="status" id="st-D3" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <p><b>Done?</b> Tell your tutor in chat: “answers are in.”</p>
+  <p id="dbnote" class="mute">Answers save to this page as you type, and your tutor reads them from here. Anyone you share this page with can read them too.</p>
+  <textarea id="copyout" readonly hidden aria-label="Your answers as text"></textarea>
+</footer>
+
+<script>
+{
+const QS={D1:['a','b'],D2:['a','b','c'],D3:['a','b','c']};
+const NAMES={D1:'Q1 Matrices',D2:'Q2 Gradients',D3:'Q3 Vectors'};
+const KEY='rm-baseline-v1';
+const TEX={
+  q1m:String.raw`A=\begin{bmatrix}2&0\\0&0.5\end{bmatrix},\qquad B=\begin{bmatrix}1&2\\2&4\end{bmatrix}`,
+  detA:String.raw`\det(A)`,
+  f:String.raw`f(x,y)=x^2+3y^2`,
+  grad:String.raw`\nabla f`,
+  r:String.raw`\mathbf r=(0.3,\ 0,\ 0)\ \text{m}`,
+  Fa:String.raw`\mathbf F=(0,\,10,\,0)\ \text{N}`,
+  Fb:String.raw`\mathbf F=(6,\,8,\,0)\ \text{N}`,
+  tau:String.raw`\boldsymbol\tau=\mathbf r\times\mathbf F`,
+  dot:String.raw`\mathbf r\cdot\mathbf F`,
+  cross:String.raw`\mathbf r\times\mathbf F`
+};
+const $=id=>document.getElementById(id);
+const blank=q=>{const o={conf:null,t:0};for(const p of QS[q])o[p]='';return o;};
+const clean=(q,r)=>{const o=blank(q);for(const p of QS[q])o[p]=typeof r?.[p]==='string'?r[p]:'';const c=Number(r?.conf);o.conf=c>=1&&c<=5?Math.round(c):null;o.t=Number(r?.t)||0;return o;};
+const st={};for(const q in QS)st[q]=blank(q);
+let db=null,live=false;
+const tmr={},busy={},again={},sent={};
+
+const merge=src=>{if(!src||typeof src!=='object')return;for(const q in QS){const r=src[q];if(r&&(Number(r.t)||0)>st[q].t)st[q]=clean(q,r);}};
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const loadLocal=()=>{try{merge(JSON.parse(localStorage.getItem(KEY)||'null'));}catch(e){}};
+const hhmm=()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
+const done=q=>QS[q].every(p=>st[q][p].trim()!=='');
+const grow=el=>{el.style.height='auto';el.style.height=(el.scrollHeight+3)+'px';};
+const status=(q,msg)=>{$('st-'+q).textContent=msg;};
+const note=msg=>{$('dbnote').textContent=msg;};
+
+function progress(){
+  let n=0;
+  for(const q in QS){const d=done(q);if(d)n++;document.querySelector('.segs i[data-q="'+q+'"]').classList.toggle('on',d);}
+  $('progtxt').textContent=n+' of 3 answered';
+}
+function fill(){
+  for(const q in QS){
+    for(const p of QS[q]){const el=$(q+p);if(document.activeElement!==el){el.value=st[q][p];grow(el);}}
+    for(const b of document.querySelectorAll('.conf[data-q="'+q+'"] button'))b.setAttribute('aria-pressed',String(Number(b.dataset.v)===st[q].conf));
+  }
+  progress();
+}
+function changed(q){
+  st[q].t=Date.now();saveLocal();progress();
+  if(!live){status(q,'Kept on this device.');return;}
+  status(q,'Saving…');clearTimeout(tmr[q]);tmr[q]=setTimeout(()=>push(q),700);
+}
+async function push(q){
+  if(!live)return;
+  if(busy[q]){again[q]=true;return;}
+  const data=JSON.stringify(st[q]);
+  if(sent[q]===data){status(q,'Saved for your tutor at '+hhmm()+'.');return;}
+  busy[q]=true;
+  try{await db.doc('baseline/'+q).set(JSON.parse(data));sent[q]=data;status(q,'Saved for your tutor at '+hhmm()+'.');}
+  catch(e){status(q,'Could not save online, so it is kept on this device. Use Copy answers.');}
+  busy[q]=false;
+  if(again[q]){again[q]=false;push(q);}
+}
+async function initDb(tries){
+  const c=window.claude;
+  if(!c||typeof c.use!=='function'){
+    if(tries<6){setTimeout(()=>initDb(tries+1),500);return;}
+    note('Saving for your tutor is not available in this view, so answers stay on this device. Use Copy answers and paste them into chat.');return;
+  }
+  let late=false;
+  const tm=setTimeout(()=>{late=true;note('Saved answers are slow to load. Your text stays on this device for now; Copy answers always works.');},10000);
+  try{db=await c.use('db');}catch(e){db=null;}
+  if(!db){clearTimeout(tm);note('Saving for your tutor is not available in this view, so answers stay on this device. Use Copy answers and paste them into chat.');return;}
+  try{
+    const ids=Object.keys(QS);
+    const snaps=await Promise.all(ids.map(q=>db.doc('baseline/'+q).get()));
+    clearTimeout(tm);
+    if(late)return;
+    ids.forEach((q,i)=>{const s=snaps[i];if(s&&s.exists){const r=clean(q,s.data());sent[q]=JSON.stringify(r);if(r.t>st[q].t)st[q]=r;}});
+    live=true;fill();saveLocal();
+    for(const q in QS){if(st[q].t>0){if(JSON.stringify(st[q])!==sent[q])push(q);else status(q,'Saved for your tutor.');}}
+  }catch(e){clearTimeout(tm);note('Could not reach saved answers, so answers stay on this device. Use Copy answers and paste them into chat.');}
+}
+
+for(const c of document.querySelectorAll('.conf')){
+  const q=c.dataset.q,wrap=c.querySelector('.dots');
+  wrap.innerHTML=[1,2,3,4,5].map(v=>'<button type="button" data-v="'+v+'" aria-pressed="false" aria-label="Confidence '+v+' of 5">'+v+'</button>').join('');
+  wrap.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=Number(b.dataset.v);st[q].conf=st[q].conf===v?null:v;fill();changed(q);});
+}
+for(const el of document.querySelectorAll('textarea[data-q]')){
+  el.addEventListener('input',()=>{st[el.dataset.q][el.dataset.p]=el.value;grow(el);changed(el.dataset.q);});
+}
+$('copy').addEventListener('click',async()=>{
+  const txt='Baseline check answers\n\n'+Object.keys(QS).map(q=>NAMES[q]+' (confidence '+(st[q].conf?st[q].conf+'/5':'not given')+')\n'+QS[q].map(p=>'('+p+') '+(st[q][p].trim()||'(blank)')).join('\n')).join('\n\n');
+  const b=$('copy');
+  try{await navigator.clipboard.writeText(txt);b.textContent='Copied';setTimeout(()=>{b.textContent='Copy answers';},1600);}
+  catch(e){const o=$('copyout');o.hidden=false;o.value=txt;o.scrollIntoView({block:'center'});o.focus();o.select();note('Copying was blocked here. Your answers are selected in the box below: copy them and paste them into chat.');}
+});
+
+$('dots1').innerHTML=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return '<circle cx="'+(160+60*Math.cos(a)).toFixed(1)+'" cy="'+(120-60*Math.sin(a)).toFixed(1)+'" r="3.5" class="fo"/>';}).join('');
+
+const tex=()=>{if(!window.katex)return;for(const el of document.querySelectorAll('.tx[data-k]')){const t=TEX[el.dataset.k];if(!t)continue;try{window.katex.render(t,el,{throwOnError:false,displayMode:el.classList.contains('dm')});}catch(e){}}};
+const ks=document.createElement('script');
+ks.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';
+ks.onload=tex;
+document.head.appendChild(ks);
+
+const boot=data=>{merge(data);loadLocal();fill();setTimeout(()=>initDb(0),0);};
+try{window.claude?.hot?.snapshot?.(()=>st);}catch(e){}
+const hot=window.claude?.hot;
+if(hot&&typeof hot.ready==='function')hot.ready(boot);else boot(hot?.data??{});
+}
+</script>
+</body>
+</html>

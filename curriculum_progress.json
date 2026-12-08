@@ -35,7 +35,13 @@
         "assessment": null
       }
     ],
-    "calibrated_starting_depth": null
+    "calibrated_starting_depth": null,
+    "artifact": {
+      "file": "lessons/00_baseline_check.html",
+      "slug": "86f6f500-0560-4f55-b4fb-1d926d44fd0a",
+      "url": "https://claude.ai/artifact/HfdUErd2NaYp1poazfVAPj",
+      "answers_db_collection": "baseline (docs D1, D2, D3: parts a/b/c, conf 1-5, t = save time ms)"
+    }
   },
   "completed_micro_lessons": [],
   "pending_micro_check": null,
@@ -104,6 +110,19 @@
     {
       "date": "2026-12-08",
       "summary": "Diagnostic revised to Jensen's requested split: D1 matrices, D2 derivatives/gradients, D3 vectors in 2D/3D. Lesson 01 starts once answers are in. Set up a cloud environment ('Claude-code-') that installs requirements.txt at session start."
+    },
+    {
+      "date": "2026-12-08",
+      "summary": "Published the baseline check as an interactive artifact page; answers save to its db (collection 'baseline'). Jensen can answer there or in chat."
+    }
+  ],
+  "artifacts": [
+    {
+      "lesson": "00",
+      "title": "Robotics Math Baseline Check",
+      "file": "lessons/00_baseline_check.html",
+      "slug": "86f6f500-0560-4f55-b4fb-1d926d44fd0a",
+      "url": "https://claude.ai/artifact/HfdUErd2NaYp1poazfVAPj"
     }
   ]
 }

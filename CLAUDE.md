@@ -6,6 +6,11 @@
 3. After each exchange, update `curriculum_progress.json` and commit it.
 4. Never write answer keys into the repo: Jensen can read it.
 
+Artifacts: every HTML demo in `lessons/` is also published as a claude.ai artifact (`publish_files`, the lesson file
+served as `index.html`); record its slug and URL under `artifacts` in `curriculum_progress.json`. A page that collects
+answers declares the `db` capability and saves to a shared collection (e.g. `baseline/D1`); read it with `db_list` /
+`db_get` before grading. Jensen may also answer in chat: check both.
+
 Tooling: `pip install -r requirements.txt` (NumPy, SciPy, Matplotlib). Scripts run headless in the cloud, so every
 plot is saved as a PNG next to the script (`lessons/figures/NN_<topic>.png`) and only shown with `plt.show()` when a
 display is available.
