@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-12-08",
+  "dedupe_rule": "Before adding an item, check 'id' and every URL in 'source_urls' against 'items' and 'screened_out'. If either matches, skip the item, unless there is a material new development; in that case add a new item with 'follows' set to the earlier id.",
+  "verification_values": {
+    "primary_read": "Primary page read in full",
+    "primary_search": "Confirmed via live search results from the primary domain",
+    "secondary": "Reputable secondary coverage only (flag in report)",
+    "unverified": "Could not confirm; must carry [Unverified] in report"
+  },
+  "items": [
+    {
+      "id": "2026-12-07-amd-acquires-robotec-ai",
+      "date": "2026-12-07",
+      "issue": 1,
+      "entities": ["AMD", "Robotec.ai"],
+      "category": "Acquisition / Simulation",
+      "tracks": ["manipulation", "aerial", "embodied_ai"],
+      "headline": "AMD acquires Warsaw-based robotics simulation company Robotec.ai (terms undisclosed)",
+      "source_urls": ["https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/"],
+      "verification": "primary_read"
+    },
+    {
+      "id": "2026-12-07-gazebo-pmc-next-gen-rendering",
+      "date": "2026-12-07",
+      "issue": 1,
+      "entities": ["open-robotics"],
+      "category": "Open Source / Simulation",
+      "tracks": ["manipulation", "aerial", "embodied_ai"],
+      "headline": "Gazebo PMC reviews preliminary next-gen renderer findings (Bevy 8.7x RTF vs Ogre 5.5x) and a WebAssembly build that runs MuJoCo physics in the browser; no decision yet",
+      "source_urls": [
+        "https://discourse.openrobotics.org/t/gazebo-pmc-meeting-minutes-2026-12-07/60691",
+        "https://discourse.openrobotics.org/t/gazebo-ionic-officially-end-of-life-swag-sale/60556"
+      ],
+      "related": "Gazebo Ionic EOL (announced 2026-12-03) → migrate to Jetty LTS / ROS 2 Lyrical",
+      "verification": "primary_read"
+    },
+    {
+      "id": "2026-12-06-ieee-humanoids-2026",
+      "date": "2026-12-06",
+      "date_end": "2026-12-09",
+      "issue": 1,
+      "entities": ["IEEE-RAS"],
+      "category": "Conference",
+      "tracks": ["embodied_ai", "manipulation"],
+      "headline": "IEEE-RAS Humanoids 2026, Santa Clara Convention Center; theme 'Humanoids and the Future of Work'; workshops on Dec 7",
+      "source_urls": [
+        "https://2026.ieee-humanoids.org",
+        "https://lists.robocup.org/archives/list/robocup-humanoid@lists.robocup.org/thread/KK6LCWE7NABYVWKZ6IKZY77BWXKF6OYG/",
+        "https://space-robots.org/events/humanoids2026/"
+      ],
+      "verification": "primary_search",
+      "follow_up": "Best-paper awards and workshop recordings (check in Issue 02)"
+    },
+    {
+      "id": "2026-12-05-maanshan-real-world-skills-challenge",
+      "date": "2026-12-05",
+      "issue": 1,
+      "entities": ["Chinese Institute of Electronics", "World Robot Cooperation Organization"],
+      "category": "Competition",
+      "tracks": ["embodied_ai", "manipulation"],
+      "headline": "2026 Real-World Skills Challenge for Humanoid Robots & Embodied AI opens in Ma'anshan, Anhui: 13 events in 5 areas, 100+ teams",
+      "source_urls": [
+        "http://en.people.cn/n3/2026/1206/c90000-20526418.html",
+        "http://www.china.org.cn/2026-12/06/content_118802238.shtml",
+        "https://eu.36kr.com/en/p/4052511128638336"
+      ],
+      "verification": "primary_search",
+      "follow_up": "Results and winners not yet public"
+    },
+    {
+      "id": "2026-12-05-arxiv-2612.08606-rovla",
+      "date": "2026-12-05",
+      "issue": 1,
+      "entities": ["research"],
+      "category": "Research / VLA post-training",
+      "tracks": ["manipulation", "embodied_ai"],
+      "headline": "RoVLA: two-stage offline post-training for video-pretrained VLAs (Embodied Grounding + Flow Preference Alignment); 93.8% on LIBERO-10 (author-reported)",
+      "source_urls": ["https://arxiv.org/abs/2612.08606"],
+      "verification": "primary_search"
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "eth-ssrf-2027",
+      "entity": "eth-zurich",
+      "program": "ETH Student Summer Research Fellowship 2027 (D-INFK)",
+      "opens": "2026-11-01",
+      "deadline": "2026-12-16T13:00:00+01:00",
+      "program_dates": "2027-07-02 to 2027-08-27",
+      "eligibility": "BSc/MSc in CS or closely related; graduating the year after the fellowship or later; worldwide except current ETH students",
+      "source_urls": ["https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html"],
+      "verification": "primary_search"
+    },
+    {
+      "id": "cmu-riss-2027",
+      "entity": "cmu-ri",
+      "program": "Robotics Institute Summer Scholars (RISS) 2027",
+      "opens": "2026-11-01",
+      "deadline": "2027-01-20T15:00:00-05:00",
+      "program_dates": "2027-06-01 to 2027-08-06 (on campus); apprenticeship 2027-06-01 to 2028-05-31",
+      "eligibility": "US citizens enrolled as undergrads anywhere; undergrads at RISS partner universities; international undergrads enrolled full-time at US institutions",
+      "source_urls": ["https://riss.ri.cmu.edu/apply/"],
+      "verification": "primary_search"
+    },
+    {
+      "id": "cmu-riss-poland-2027",
+      "entity": "cmu-ri",
+      "program": "RISS AI & Robotics Scholars (Poland track)",
+      "deadline": "Jan 31 (year per track page)",
+      "eligibility": "Students at Polish institutions",
+      "source_urls": ["https://riss.ri.cmu.edu/ai-robotics-scholars-poland/"],
+      "verification": "primary_search"
+    },
+    {
+      "id": "eth-robotx-student-fellowship-2027",
+      "entity": "eth-zurich",
+      "program": "ETH Robotics Student Fellowship (RobotX) 2027",
+      "opens": "2027-01-14",
+      "deadline": "2027-02-27",
+      "eligibility": "Master's students only",
+      "source_urls": ["https://robotx.ethz.ch/education/robotics-student-fellowship.html"],
+      "verification": "primary_search",
+      "caveat": "Program dates conflict across ETH pages"
+    },
+    {
+      "id": "neurips-2026-robot-learning-workshop",
+      "entity": "NeurIPS",
+      "program": "8th Robot Learning Workshop: Is Physical AI Going Zero-Shot? (Sydney)",
+      "deadline": "2026-12-12",
+      "type": "event",
+      "source_urls": ["https://neurips.cc/virtual/2026/workshop/137521"],
+      "verification": "primary_search"
+    }
+  ],
+  "screened_out": [
+    {"id": "2026-12-03-asylon-agility-digit-usaf", "date": "2026-12-03", "reason": "Outside 72h window", "source_urls": ["https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections/"]},
+    {"id": "2026-11-24-px4-v1.18.0", "date": "2026-11-24", "reason": "Outside window; covered in PX4 dossier", "source_urls": ["https://github.com/PX4/PX4-Autopilot/releases/tag/v1.18.0"]},
+    {"id": "2026-11-09-nvidia-groot2-isaaclab3", "date": "2026-11-09", "reason": "Outside window (CoRL 2026)", "source_urls": ["https://www.therobotreport.com/nvidia-launches-gr00t-2-isaac-lab-3-0-corl/"]},
+    {"id": "2026-11-gemini-robotics-2.5", "date": "2026-11", "reason": "Outside window; launch date inconsistent across sources", "source_urls": ["https://roboticsandautomationnews.com/2026/11/15/google-deepmind-launches-gemini-robotics-2-5-with-improved-dexterity-and-industrial-capabilities/107186/"]},
+    {"id": "2026-12-06-luming-series-a-plus", "date": "2026-12-06", "reason": "No primary source found; likely confused with Robot Era", "source_urls": []},
+    {"id": "2026-12-02-miit-humanoid-ethics-standard", "date": "2026-12-02", "reason": "Outside window; policy item", "source_urls": ["https://thenextweb.com/news/china-humanoid-robot-ethics-standard-one-click-emotional-switch"]},
+    {"id": "2026-12-04-cmu-odor-tracking-drone", "date": "2026-12-04", "reason": "Outside window by 1 day; included in CMU dossier", "source_urls": ["https://engineering.cmu.edu/news-events/news/2026/12/04-nose-for-drones.html"]}
+  ]
+}
