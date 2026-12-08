@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 01 · I'm good</title>
+<meta name="claude:search" content="A one-phrase American English lesson on saying “I'm good” as a polite no thanks. Four mobile cards: a picture of a full cup refusing a refill, a tap-to-flip textbook vs native comparison, fast-speech linking with tap-to-listen audio and a Texas cookout dialogue with hidden subtext, and a formality bar with a practice prompt. Works like a pocket flashcard or phrasebook.">
+<meta name="theme-color" content="#1f4fff">
+<style>
+/* VOICE everyday study: calm, crisp, one idea per card
+   IDEA a pocket stack of index cards you flip through on the subway
+   PICTURE the cobalt hero card: a cup already full to the brim stopping a refill, white line art
+   COLOUR white ground, ink; cobalt = native English, tomato = stiff textbook, amber = careful / subtext
+   TYPE the iPhone's own SF Pro: 800 for phrases, 400-600 for text
+   LAYOUT one 430px column everywhere: nav, four cards, back link; nothing sideways */
+:root{--bg:#fff;--ink:#101218;--soft:#555b69;--line:#e3e6ee;--card:#fff;--tint:#f2f4f9;--hero:#1f4fff;--blue:#1f4fff;--blue-ink:#1739c9;--blue-tint:#e9eeff;--red:#cf3036;--red-tint:#fdeeee;--amber:#9a5b00;--amber-tint:#fff4dc;--liquid:#b9c8ff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0f14;--ink:#f1f3f8;--soft:#a2a8b6;--line:#272b36;--card:#151821;--tint:#1c202b;--hero:#2447d6;--blue:#3358ff;--blue-ink:#a3b6ff;--blue-tint:#18214a;--red:#ff7377;--red-tint:#341819;--amber:#ffbf5c;--amber-tint:#33260e;--liquid:#8ea4ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d0f14;--ink:#f1f3f8;--soft:#a2a8b6;--line:#272b36;--card:#151821;--tint:#1c202b;--hero:#2447d6;--blue:#3358ff;--blue-ink:#a3b6ff;--blue-tint:#18214a;--red:#ff7377;--red-tint:#341819;--amber:#ffbf5c;--amber-tint:#33260e;--liquid:#8ea4ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:430px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+a{color:var(--blue-ink)}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:6px}
+.top a,.foot a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.top span{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px 22px;margin:0 0 18px}
+.step{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0 0 14px;font-size:15px;font-weight:700;color:var(--soft)}
+.step b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px}
+.step span{font-weight:500}
+.hero{background:var(--hero);border-color:transparent;color:#fff}
+.hero .step{color:rgba(255,255,255,.82)}
+.hero .step b{background:#fff;color:var(--hero)}
+h1{font-size:clamp(44px,13vw,56px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:2px 0 6px}
+.gloss{font-size:18px;margin:0 0 4px;color:rgba(255,255,255,.9)}
+.pic{display:block;width:100%;height:auto;margin:4px 0 8px}
+.core{font-size:18px;line-height:1.45;font-weight:500;margin:0 0 16px}
+.listen{display:flex;gap:10px}
+.play{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 12px;border-radius:14px;border:1.5px solid var(--blue);background:transparent;color:var(--blue-ink);font-size:16px;font-weight:650;white-space:nowrap}
+.play svg{width:10px;height:12px;fill:currentColor;flex:none}
+.play small{font-size:14px;font-weight:500;opacity:.8}
+.play.on{background:var(--blue);color:#fff}
+.play:active{transform:scale(.97)}
+.play:disabled{opacity:.45;cursor:default}
+.hero .play{border-color:rgba(255,255,255,.75);color:#fff}
+.hero .play.on{background:#fff;color:var(--hero)}
+.noaudio{font-size:14px;color:var(--soft);margin:8px 0 0}
+.hero .noaudio{color:rgba(255,255,255,.85)}
+.scene{margin:0 0 14px;color:var(--soft)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--tint);border-radius:14px;padding:4px;margin:0 0 12px}
+.seg button{min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--soft);font-size:16px;font-weight:650}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.flipcard{display:grid;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.face{grid-area:1/1;display:block;border-radius:18px;padding:18px 18px 20px;transition:opacity .28s ease,transform .28s ease,visibility 0s}
+.face.stiff{background:var(--red-tint);border:1.5px solid var(--red)}
+.face.native{background:var(--blue-tint);border:1.5px solid var(--blue)}
+#flip[data-side=stiff] .face.native,#flip[data-side=native] .face.stiff{opacity:0;visibility:hidden;transform:translateY(10px) scale(.98);transition:opacity .28s ease,transform .28s ease,visibility 0s .28s}
+.tag{display:block;font-size:14px;font-weight:700}
+.stiff .tag{color:var(--red)}
+.native .tag{color:var(--blue-ink)}
+.line{display:block;font-size:29px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:8px 0 10px}
+.note{display:block;font-size:16px;line-height:1.45}
+mark{background:var(--blue);color:#fff;border-radius:7px;padding:0 6px}
+del{color:var(--red);text-decoration-thickness:2px}
+.hint{font-size:14px;color:var(--soft);text-align:center;margin:10px 0 14px}
+.lbl{font-size:14px;font-weight:700;color:var(--soft);margin:0 0 2px}
+.written{font-size:21px;font-weight:600;margin:0 0 14px}
+.sounds{font-size:32px;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px}
+.sounds strong{color:var(--blue-ink);font-weight:900}
+.tie{display:inline-block;width:.5em;height:.3em;vertical-align:-.22em;margin:0 .02em;fill:none;stroke:var(--blue-ink);stroke-width:2.4;stroke-linecap:round;overflow:visible}
+.drop{opacity:.35}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft);margin:0 0 12px}
+.notes{margin:0 0 16px;padding-left:20px}
+.notes li{margin-bottom:6px}
+.notes i{font-style:normal;color:var(--soft)}
+.place{font-size:15px;font-weight:700;margin:22px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.place span{font-weight:500;color:var(--soft)}
+.dlg{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.dlg li{max-width:88%;background:var(--tint);border-radius:18px 18px 18px 5px;padding:9px 14px 11px;line-height:1.4}
+.dlg li.me{justify-self:end;background:var(--blue);color:#fff;border-radius:18px 18px 5px 18px}
+.dlg b{display:block;font-size:13px;font-weight:600;opacity:.7}
+.reveal{width:100%;min-height:50px;margin-top:12px;border-radius:14px;border:1.5px dashed var(--amber);background:transparent;color:var(--ink);font-size:16px;font-weight:700}
+.reveal[aria-expanded=true]{border-style:solid;background:var(--amber-tint)}
+.sub{background:var(--amber-tint);border-radius:14px;padding:14px 16px 6px;margin-top:10px;font-size:16px;line-height:1.5}
+.sub p{margin:0 0 10px}
+.reg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 6px}
+.lv{border-radius:12px;padding:10px 10px 12px;font-size:15px;font-weight:700;line-height:1.2}
+.lv em{display:block;font-style:normal;font-size:13px;font-weight:500;line-height:1.3;margin-top:6px}
+.lv.ok{background:var(--blue);color:#fff}
+.lv.warn{background:var(--amber-tint);color:var(--amber);border:1.5px solid var(--amber)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin:0 2px 16px}
+.sib{border-top:1px solid var(--line);padding:14px 0 16px}
+.k{font-size:14px;font-weight:700;color:var(--soft);margin:0}
+.sib .s{font-size:23px;line-height:1.2;font-weight:750;letter-spacing:-.01em;margin:4px 0 6px}
+.sib .n{font-size:15px;color:var(--soft);margin:0 0 12px}
+.turn{background:var(--ink);color:var(--bg);border-radius:18px;padding:16px 18px 18px;margin-top:4px}
+.turn .k{color:inherit;opacity:.7}
+.turn .q{font-size:18px;line-height:1.45;margin:6px 0 10px}
+.turn .q b{font-weight:700}
+.turn .how{font-size:15px;opacity:.8;margin:0}
+.foot{text-align:center}
+@media (prefers-reduced-motion:reduce){.face,#flip .face{transition:none!important}.play:active{transform:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="top"><a href="../index.html">‹ All lessons</a><span>Lesson 01</span></nav>
+
+  <!-- CARD 1: the mental picture -->
+  <section class="card hero" aria-labelledby="t1">
+    <p class="step"><b>1</b> The mental picture <span lang="zh">核心思维画面</span></p>
+    <h1 id="t1">I’m good.</h1>
+    <p class="gloss">The polite “no thanks” to any offer.</p>
+    <svg class="pic" viewBox="0 0 320 196" role="img" aria-labelledby="picT">
+      <title id="picT">Someone tips a pitcher to offer more, but the cup is already full to the brim, so the offer stops at a yellow bar. A check mark says I'm good.</title>
+      <g transform="translate(40 50) rotate(24)" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M0 0H46L42 54Q41 58 37 58H9Q5 58 4 54Z" fill="rgba(255,255,255,.14)"/>
+        <path d="M46 0L60 -8L50 10"/>
+        <path d="M1 12C-16 12 -16 40 3 40"/>
+      </g>
+      <path d="M106 63Q124 54 138 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 8"/>
+      <text x="118" y="42" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">more?</text>
+      <path d="M149 50V84" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/>
+      <path d="M160 88H242L233.5 164H168.5Z" fill="var(--liquid)" style="fill:var(--liquid)"/>
+      <g fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M156 84H246L235 168H167Z"/>
+        <path d="M244 102C268 102 268 146 238 146"/>
+      </g>
+      <circle cx="194" cy="44" r="18" fill="#fff"/>
+      <path d="M185 44.5l6 6 12-12" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--hero)"/>
+      <text x="219" y="50" fill="#fff" font-size="17" font-weight="800">I’m good</text>
+      <text x="201" y="190" text-anchor="middle" fill="#fff" fill-opacity=".85" font-size="14">my cup: already full</text>
+    </svg>
+    <p class="core">You don’t reject their offer. You report your own state: my cup is already full, nothing to add.</p>
+    <div class="listen" data-say="I'm good, thanks.">
+      <button class="play" data-rate="0.8"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg>Slow <small>0.8×</small></button>
+      <button class="play" data-rate="1.05"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg>Native <small>1.05×</small></button>
+    </div>
+  </section>
+
+  <!-- CARD 2: mindset flip -->
+  <section class="card" id="flip" data-side="stiff" aria-labelledby="t2">
+    <p class="step" id="t2"><b>2</b> Mindset flip <span lang="zh">中式直译 vs. 美式思维</span></p>
+    <p class="scene">A friend offers you another slice of pizza. You’re full.</p>
+    <div class="seg" role="group" aria-label="Version">
+      <button data-side="stiff" aria-pressed="true">Textbook</button>
+      <button data-side="native" aria-pressed="false">Native</button>
+    </div>
+    <button class="flipcard" id="flipcard" aria-label="Flip between textbook and native">
+      <span class="face stiff">
+        <span class="tag">Textbook · 不用了，谢谢</span>
+        <span class="line">“No need, thank you.”</span>
+        <span class="note">Grammar’s fine, but it sounds like you’re turning down a service you didn’t ask for. Polite, a little cold.</span>
+      </span>
+      <span class="face native">
+        <span class="tag">Native</span>
+        <span class="line">“<del>No need</del> <mark>I’m good</mark>, thanks!”</span>
+        <span class="note"><b>Why:</b> “No need” rejects their offer. “I’m good” just reports you’re full. Same no, zero sting.</span>
+      </span>
+    </button>
+    <p class="hint">Tap the card to flip</p>
+    <div class="listen" data-say="I'm good, thanks!">
+      <button class="play" data-rate="0.8"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg>Slow <small>0.8×</small></button>
+      <button class="play" data-rate="1.05"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg>Native <small>1.05×</small></button>
+    </div>
+  </section>
+
+  <!-- CARD 3: fast speech + micro-dialogue -->
+  <section class="card" aria-labelledby="t3">
+    <p class="step" id="t3"><b>3</b> Fast speech + real talk <span lang="zh">连读 + 潜台词</span></p>
+    <p class="lbl">Written</p>
+    <p class="written">Nah, I’m good, thanks.</p>
+    <p class="lbl">Sounds like</p>
+    <p class="sounds" aria-label="nah-m GOOD thanks">nah<svg class="tie" viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2Q10 14 18 2"/></svg>m <strong>GOO</strong><span class="drop">d</span> thanks</p>
+    <p class="key"><span><svg class="tie" viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2Q10 14 18 2"/></svg> linked</span><span><b style="color:var(--blue-ink)">BOLD</b> stress</span><span><span class="drop">faded</span> barely said</span></p>
+    <ul class="notes">
+      <li><b>I’m</b> shrinks to a hum <i>/əm/</i> and glues onto “nah.”</li>
+      <li>The <b>d</b> in “good” is held, not popped: tongue touches, no puff of air.</li>
+      <li>Pitch peaks on <b>GOOD</b>, then drops on “thanks.” That fall sounds friendly and final.</li>
+    </ul>
+    <div class="listen" data-say="Nah, I'm good, thanks.">
+      <button class="play" data-rate="0.8"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg>Slow <small>0.8×</small></button>
+      <button class="play" data-rate="1.05"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg>Native <small>1.05×</small></button>
+    </div>
+
+    <p class="place">Backyard cookout <span>in Austin, Texas</span></p>
+    <ol class="dlg">
+      <li><b>Host</b>Y’all want another brisket taco? There’s a ton left.</li>
+      <li class="me"><b>You</b>Oh, I’m good. I’m stuffed. Thanks, though!</li>
+      <li><b>Host</b>Alright, more for me!</li>
+    </ol>
+    <div class="listen" data-say="Y'all want another brisket taco? There's a ton left.|Oh, I'm good. I'm stuffed. Thanks, though!|Alright, more for me!" data-voices="1|0|1">
+      <button class="play" data-rate="0.8"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg>Slow <small>0.8×</small></button>
+      <button class="play" data-rate="1.05"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg>Native <small>1.05×</small></button>
+    </div>
+    <button class="reveal" id="reveal" aria-expanded="false" aria-controls="sub">Tap to reveal subtext</button>
+    <div class="sub" id="sub" hidden>
+      <p><b>“I’m good”</b> is a full, final no, said warmly.</p>
+      <p><b>“I’m stuffed”</b> makes it about your stomach, not their food. A Texas host takes brisket personally.</p>
+      <p><b>“More for me!”</b> The host doesn’t ask twice. Americans take one “I’m good” at face value; there’s no 客气 second round. If you secretly want the taco, say “Ooh, twist my arm!”</p>
+    </div>
+  </section>
+
+  <!-- CARD 4: register + your turn -->
+  <section class="card" aria-labelledby="t4">
+    <p class="step" id="t4"><b>4</b> When to use + your turn <span lang="zh">语域边界 + 1 句实战</span></p>
+    <div class="reg">
+      <div class="lv ok">Casual friend<em>Perfect fit</em></div>
+      <div class="lv ok">Coworker<em>Safe, add “thanks”</em></div>
+      <div class="lv warn">Formal boss<em>Safer: <span style="white-space:nowrap">“I’m all set”</span></em></div>
+    </div>
+    <div class="scale" aria-hidden="true"><span>relaxed</span><span>formal</span></div>
+
+    <div class="sib">
+      <p class="k">Casual sibling</p>
+      <p class="s">“I’m good on drinks for now.”</p>
+      <p class="n">Name the thing: <b>I’m good on ___</b> = I have enough ___.</p>
+      <div class="listen" data-say="I'm good on drinks for now.">
+        <button class="play" data-rate="0.8"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg>Slow <small>0.8×</small></button>
+        <button class="play" data-rate="1.05"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg>Native <small>1.05×</small></button>
+      </div>
+    </div>
+    <div class="sib">
+      <p class="k">Formal sibling</p>
+      <p class="s">“I’m all set, thank you.”</p>
+      <p class="n">Polished, and a New England staple: Boston bank tellers and baristas say it all day.</p>
+      <div class="listen" data-say="I'm all set, thank you.">
+        <button class="play" data-rate="0.8"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg>Slow <small>0.8×</small></button>
+        <button class="play" data-rate="1.05"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg>Native <small>1.05×</small></button>
+      </div>
+    </div>
+
+    <div class="turn">
+      <p class="k">Your turn</p>
+      <p class="q">Boston office, 3 p.m. A coworker leans over: <b>“I’m doing a Dunkin’ run. Want anything?”</b> You already have a coffee.</p>
+      <p class="how">Reply in one sentence in the terminal.</p>
+    </div>
+  </section>
+
+  <nav class="foot"><a href="../index.html">‹ All lessons</a></nav>
+</main>
+
+<script>
+{
+  /* ---------- tap-to-listen (Web Speech API, en-US) ---------- */
+  const synth = window.speechSynthesis;
+  const canSpeak = !!synth && typeof window.SpeechSynthesisUtterance === 'function';
+  const PREF = ['Samantha', 'Ava', 'Allison', 'Alex', 'Nicky', 'Tom', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Microsoft Guy'];
+  let voices = [];
+  const loadVoices = () => {
+    if (!canSpeak) return;
+    const us = synth.getVoices().filter(v => /^en[-_]US$/i.test(v.lang));
+    const ranked = PREF.map(n => us.find(v => v.name.indexOf(n) !== -1)).filter(Boolean).concat(us);
+    voices = ranked.filter((v, i) => ranked.indexOf(v) === i);
+  };
+  const voiceFor = i => voices[i] || voices[0] || null;
+
+  const clearOn = () => document.querySelectorAll('.play.on').forEach(b => b.classList.remove('on'));
+
+  const speak = (btn) => {
+    const box = btn.closest('.listen');
+    const wasOn = btn.classList.contains('on');
+    const busy = synth.speaking || synth.pending;
+    synth.cancel();
+    clearOn();
+    if (wasOn) return;                       // second tap = stop
+    if (!voices.length) loadVoices();
+    const lines = box.dataset.say.split('|');
+    const vIdx = (box.dataset.voices || '').split('|');
+    const rate = parseFloat(btn.dataset.rate) || 1;
+    btn.classList.add('on');
+    const go = () => {
+      lines.forEach((text, i) => {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = rate;
+        const v = voiceFor(parseInt(vIdx[i] || '0', 10));
+        if (v) u.voice = v;
+        if (i === lines.length - 1) u.onend = u.onerror = () => btn.classList.remove('on');
+        synth.speak(u);
+      });
+      if (synth.paused) synth.resume();
+    };
+    busy ? setTimeout(go, 80) : go();        // iOS drops a speak() fired right after cancel()
+  };
+
+  if (canSpeak) {
+    loadVoices();
+    if ('onvoiceschanged' in synth) synth.onvoiceschanged = loadVoices;
+    document.querySelectorAll('.play').forEach(b => b.addEventListener('click', () => speak(b)));
+  } else {
+    document.querySelectorAll('.listen').forEach(box => {
+      box.querySelectorAll('.play').forEach(b => { b.disabled = true; });
+      const p = document.createElement('p');
+      p.className = 'noaudio';
+      p.textContent = 'Audio needs a browser with speech, like Safari or Chrome.';
+      box.after(p);
+    });
+  }
+
+  /* ---------- card 2: flip ---------- */
+  const flip = document.getElementById('flip');
+  const segBtns = flip.querySelectorAll('.seg button');
+  const setSide = side => {
+    flip.dataset.side = side;
+    segBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.side === side)));
+  };
+  segBtns.forEach(b => b.addEventListener('click', () => setSide(b.dataset.side)));
+  document.getElementById('flipcard').addEventListener('click', () => setSide(flip.dataset.side === 'stiff' ? 'native' : 'stiff'));
+
+  /* ---------- card 3: subtext ---------- */
+  const reveal = document.getElementById('reveal');
+  const sub = document.getElementById('sub');
+  reveal.addEventListener('click', () => {
+    const open = sub.hidden;
+    sub.hidden = !open;
+    reveal.setAttribute('aria-expanded', String(open));
+    reveal.textContent = open ? 'Hide subtext' : 'Tap to reveal subtext';
+  });
+}
+</script>
+</body>
+</html>

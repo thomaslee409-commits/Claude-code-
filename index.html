@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Mindset Cards</title>
+<meta name="claude:search" content="Home page of a mobile flashcard course in natural American English: one everyday phrase per lesson, each taught in four cards (mental picture, textbook vs native flip, fast speech with audio and dialogue subtext, formality and practice). A phone-sized list of lessons with a cobalt header, like a pocket phrasebook or index-card deck.">
+<meta name="theme-color" content="#1f4fff">
+<style>
+/* VOICE everyday study: calm, crisp
+   IDEA the front of an index-card box: a label, then the cards inside
+   PICTURE a small fanned stack of cards in the cobalt band, top card showing a phrase
+   COLOUR white ground, ink, cobalt band and accents, matching every lesson
+   TYPE the iPhone's own SF Pro, 800 for titles
+   LAYOUT one 430px column: cobalt band, lesson list, how-it-works, phrases already covered */
+:root{--bg:#fff;--ink:#101218;--soft:#555b69;--line:#e3e6ee;--card:#fff;--tint:#f2f4f9;--hero:#1f4fff;--blue-ink:#1739c9;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0f14;--ink:#f1f3f8;--soft:#a2a8b6;--line:#272b36;--card:#151821;--tint:#1c202b;--hero:#2447d6;--blue-ink:#a3b6ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d0f14;--ink:#f1f3f8;--soft:#a2a8b6;--line:#272b36;--card:#151821;--tint:#1c202b;--hero:#2447d6;--blue-ink:#a3b6ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.band{background:var(--hero);color:#fff}
+.in{max-width:430px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.band .in{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:12px;align-items:center;padding-top:max(28px,env(safe-area-inset-top));padding-bottom:26px}
+h1{font-size:clamp(36px,11vw,46px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:0 0 10px}
+.band p{margin:0;font-size:17px;line-height:1.4;color:rgba(255,255,255,.9)}
+.deck{width:100%;height:auto;display:block}
+h2{font-size:15px;font-weight:700;color:var(--soft);margin:26px 0 10px}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 14px;gap:14px;align-items:center;padding:16px 16px 16px 14px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:inherit;text-decoration:none;min-height:44px}
+.row:active{background:var(--tint)}
+.row:focus-visible{outline:3px solid #f5a524;outline-offset:2px}
+.num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--hero);color:#fff;font-weight:800;font-size:16px}
+.ph{display:block;font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.g{display:block;font-size:15px;color:var(--soft);margin-top:3px}
+.where{display:block;font-size:13px;color:var(--blue-ink);font-weight:600;margin-top:6px}
+.go{color:var(--soft);font-size:24px;line-height:1}
+.how{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.how li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
+.how li:first-child{border-top:0}
+.how b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px}
+.how span span{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
+.chips li{background:var(--tint);border-radius:999px;padding:6px 12px;font-size:15px}
+.small{font-size:14px;color:var(--soft);margin:0 0 32px;padding-bottom:max(0px,env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="in">
+    <div>
+      <h1>English Mindset</h1>
+      <p>How Americans actually think, say and hear everyday phrases. One phrase, four cards.</p>
+    </div>
+    <svg class="deck" viewBox="0 0 128 120" aria-hidden="true">
+      <rect x="22" y="26" width="92" height="64" rx="9" fill="#fff" fill-opacity=".25" transform="rotate(-12 68 58)"/>
+      <rect x="18" y="28" width="92" height="64" rx="9" fill="#fff" fill-opacity=".5" transform="rotate(-5 64 60)"/>
+      <rect x="14" y="34" width="92" height="64" rx="9" fill="#fff" transform="rotate(4 60 66)"/>
+      <g transform="rotate(4 60 66)">
+        <text x="25" y="62" font-size="15" font-weight="800" style="fill:var(--hero)">I’m good.</text>
+        <rect x="25" y="72" width="52" height="5" rx="2.5" style="fill:var(--hero)" fill-opacity=".3"/>
+        <rect x="25" y="82" width="36" height="5" rx="2.5" style="fill:var(--hero)" fill-opacity=".3"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main class="in">
+  <h2>Lessons</h2>
+  <ol class="list">
+    <!-- LESSON LIST: add one <li> per new lesson, in number order -->
+    <li>
+      <a class="row" href="lessons/01_im_good.html">
+        <span class="num">01</span>
+        <span>
+          <span class="ph">I’m good.</span>
+          <span class="g">The polite no that never says “no”</span>
+          <span class="where">Austin cookout, Boston office</span>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+    </li>
+  </ol>
+
+  <h2>Every lesson, four cards</h2>
+  <ol class="how">
+    <li><b>1</b><span>The mental picture <span>what a native “sees”</span></span></li>
+    <li><b>2</b><span>Mindset flip <span>textbook vs. native, tap to flip</span></span></li>
+    <li><b>3</b><span>Fast speech + real talk <span>listen, then reveal the subtext</span></span></li>
+    <li><b>4</b><span>When to use + your turn <span>practice it in the terminal</span></span></li>
+  </ol>
+
+  <h2>Already in your toolkit</h2>
+  <ul class="chips">
+    <li>that’s on me</li>
+    <li>long story short</li>
+    <li>play it by ear</li>
+    <li>I’m down</li>
+    <li>low-key</li>
+    <li>just a heads-up</li>
+    <li>take a rain check</li>
+    <li>on the same page</li>
+  </ul>
+  <p class="small">Tap Slow or Native on any lesson to hear it in an American voice. Works best in Safari on iPhone.</p>
+</main>
+</body>
+</html>

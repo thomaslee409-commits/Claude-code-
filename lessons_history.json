@@ -1,0 +1,23 @@
+{
+  "_rules": "Every phrase ever covered. Before picking a new lesson, check `phrase` AND `aliases` here; never repeat one. `siblings` were only mentioned on Card 4: they may get their own lesson later, but not as a near-copy. Append one entry per new lesson.",
+  "phrases": [
+    { "phrase": "that's on me", "aliases": ["that one's on me"], "lesson": null, "source": "pre-seeded" },
+    { "phrase": "long story short", "aliases": [], "lesson": null, "source": "pre-seeded" },
+    { "phrase": "play it by ear", "aliases": [], "lesson": null, "source": "pre-seeded" },
+    { "phrase": "I'm down", "aliases": ["be down for", "down for"], "lesson": null, "source": "pre-seeded" },
+    { "phrase": "low-key", "aliases": ["lowkey"], "lesson": null, "source": "pre-seeded" },
+    { "phrase": "just a heads-up", "aliases": ["heads-up", "give someone a heads-up"], "lesson": null, "source": "pre-seeded" },
+    { "phrase": "take a rain check", "aliases": ["rain check"], "lesson": null, "source": "pre-seeded" },
+    { "phrase": "on the same page", "aliases": ["get on the same page"], "lesson": null, "source": "pre-seeded" },
+    {
+      "phrase": "I'm good",
+      "meaning": "polite no thanks to an offer",
+      "aliases": ["I'm good, thanks", "nah, I'm good", "I'm good on ___"],
+      "siblings": ["I'm all set", "I'm stuffed"],
+      "regions": ["Austin, TX", "Boston, MA"],
+      "lesson": "lessons/01_im_good.html",
+      "added": "2026-12-08",
+      "source": "lesson"
+    }
+  ]
+}
